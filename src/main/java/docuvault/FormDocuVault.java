@@ -29,7 +29,9 @@ public class FormDocuVault extends javax.swing.JFrame {
      */
     private final DokumenManager manager;
     private DefaultTableModel model;
-    private int idTerpilih = -1;   // ID dokumen yang sedang dipilih di tabel
+    private int idTerpilih = -1;   // IDprivate int idTerpilih = -1; dokumen yang sedang dipilih di tabel
+    private final LaporanService laporan = new LaporanService();
+    private java.util.List<Dokumen> dataTampil = java.util.Collections.emptyList();
 
         public FormDocuVault(DokumenManager manager) {
         this.manager = manager;
@@ -91,6 +93,8 @@ public class FormDocuVault extends javax.swing.JFrame {
         jButton5.addActionListener(e -> aksiBaca());
         jButton6.addActionListener(e -> aksiReset());
         jButton7.addActionListener(e -> aksiCari());
+        jButton8.setText("Cetak Laporan");
+        jButton8.addActionListener(e -> aksiCetak());
         jComboBox2.addActionListener(e -> aksiFilter());
 
         // Klik baris tabel -> isi form dengan data baris tersebut
@@ -106,6 +110,7 @@ public class FormDocuVault extends javax.swing.JFrame {
     // ===================== METHOD BANTU =====================
 
     private void tampilkan(List<Dokumen> list) {
+        dataTampil = list;
         model.setRowCount(0);
         for (Dokumen d : list) {
             model.addRow(new Object[]{
@@ -243,6 +248,18 @@ public class FormDocuVault extends javax.swing.JFrame {
         jComboBox2.setSelectedIndex(0);
         tampilkan(manager.lihatSemua());
     }
+    
+    private void aksiCetak() {
+        if (dataTampil.isEmpty()) {
+            pesan("Tidak ada data untuk dicetak.");
+            return;
+        }
+        try {
+            laporan.tampilkan(dataTampil);
+        } catch (Exception e) {
+            pesan("Gagal membuat laporan: " + e.getMessage());
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -280,6 +297,7 @@ public class FormDocuVault extends javax.swing.JFrame {
         jComboBox2 = new javax.swing.JComboBox<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jButton8 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -361,6 +379,8 @@ public class FormDocuVault extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(jTable1);
 
+        jButton8.setText("Cetak Laporan");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -415,7 +435,8 @@ public class FormDocuVault extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jButton8, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
@@ -462,7 +483,9 @@ public class FormDocuVault extends javax.swing.JFrame {
                             .addComponent(jButton4)
                             .addComponent(jButton5)
                             .addComponent(jButton6))
-                        .addGap(42, 42, 42)
+                        .addGap(7, 7, 7)
+                        .addComponent(jButton8)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel8)
                             .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -529,6 +552,7 @@ public class FormDocuVault extends javax.swing.JFrame {
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;

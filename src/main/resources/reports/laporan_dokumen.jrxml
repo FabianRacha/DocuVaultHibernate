@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="laporan_dokumen" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <!-- Parameter dikirim dari Java -->
+    <parameter name="TANGGAL_CETAK" class="java.lang.String"/>
+
+    <!-- Field = nama property (getter) pada class Dokumen -->
+    <field name="id" class="java.lang.Integer"/>
+    <field name="namaDokumen" class="java.lang.String"/>
+    <field name="nomorDokumen" class="java.lang.String"/>
+    <field name="tanggal" class="java.time.LocalDate"/>
+    <field name="kategori" class="java.lang.String"/>
+    <field name="filePdf" class="java.lang.String"/>
+
+    <!-- Judul laporan (tampil di halaman pertama) -->
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="802" height="30"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN DAFTAR DOKUMEN]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="802" height="18"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[DocuVault - Sistem Pengelolaan Dokumen Legal dan Arsip Digital]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="50" width="802" height="16"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Dicetak pada: " + $P{TANGGAL_CETAK}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- Judul kolom (diulang di setiap halaman) -->
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#DDDDDD" x="0" y="0" width="40" height="24"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[No]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#DDDDDD" x="40" y="0" width="200" height="24"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Nama Dokumen]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#DDDDDD" x="240" y="0" width="140" height="24"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Nomor Dokumen]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#DDDDDD" x="380" y="0" width="90" height="24"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Tanggal]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#DDDDDD" x="470" y="0" width="110" height="24"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Kategori]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#DDDDDD" x="580" y="0" width="222" height="24"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[File PDF]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- Satu baris per dokumen (diulang otomatis) -->
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="0" y="0" width="40" height="22"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="40" y="0" width="200" height="22"/>
+                <box leftPadding="4"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{namaDokumen}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="240" y="0" width="140" height="22"/>
+                <box leftPadding="4"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{nomorDokumen}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="380" y="0" width="90" height="22"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{tanggal}.toString()]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="470" y="0" width="110" height="22"/>
+                <box leftPadding="4"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{kategori}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="580" y="0" width="222" height="22"/>
+                <box leftPadding="4"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{filePdf}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- Nomor halaman -->
+    <pageFooter>
+        <band height="22">
+            <textField>
+                <reportElement x="602" y="4" width="200" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>

@@ -9,14 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * DokumenManager versi SPRING + HIBERNATE.
- * - @Repository      : Spring membuat dan mengelola objek class ini (bean).
- * - @Transactional   : Spring otomatis memulai transaksi sebelum method jalan,
- *                      commit jika sukses, rollback jika ada error.
- * - SessionFactory   : disuntikkan (Dependency Injection) lewat constructor,
- *                      tidak dibuat manual lagi.
- */
 @Repository
 public class DokumenManager {
 
@@ -27,12 +19,10 @@ public class DokumenManager {
         this.sessionFactory = sessionFactory;
     }
 
-    // Session yang terikat pada transaksi yang sedang berjalan
     private Session session() {
         return sessionFactory.getCurrentSession();
     }
 
-    // 1. Tambah Dokumen (Create)
     @Transactional
     public Dokumen tambah(String nama, String nomor, LocalDate tanggal,
                           String kategori, String deskripsi, String filePdf) {
@@ -41,7 +31,6 @@ public class DokumenManager {
         return d;
     }
 
-    // 2. Lihat Daftar Dokumen (Read)
     @Transactional(readOnly = true)
     public List<Dokumen> lihatSemua() {
         return session().createQuery("from Dokumen order by id", Dokumen.class).list();
@@ -52,7 +41,6 @@ public class DokumenManager {
         return session().get(Dokumen.class, id);
     }
 
-    // 3. Edit Dokumen (Update) - lewat setter, jadi validasi tetap jalan
     @Transactional
     public boolean edit(int id, String nama, String nomor, LocalDate tanggal,
                         String kategori, String deskripsi, String filePdf) {
@@ -66,21 +54,19 @@ public class DokumenManager {
         d.setKategori(kategori);
         d.setDeskripsi(deskripsi);
         d.setFilePdf(filePdf);
-        return true;   // UPDATE dijalankan otomatis saat commit
+        return true;
     }
 
-    // 4. Hapus Dokumen (Delete)
     @Transactional
     public boolean hapus(int id) {
         Dokumen d = session().get(Dokumen.class, id);
         if (d == null) {
             return false;
         }
-        session().delete(d);   // DELETE FROM dokumen ...
+        session().delete(d); 
         return true;
     }
 
-    // 5. Baca Dokumen (PDF Viewer)
     @Transactional(readOnly = true)
     public String baca(int id) {
         Dokumen d = session().get(Dokumen.class, id);
@@ -99,7 +85,6 @@ public class DokumenManager {
         }
     }
 
-    // 6. Pencarian berdasarkan nama atau nomor dokumen
     @Transactional(readOnly = true)
     public List<Dokumen> cari(String kataKunci) {
         String k = "%" + kataKunci.trim().toLowerCase() + "%";
@@ -110,7 +95,6 @@ public class DokumenManager {
                 .list();
     }
 
-    // 7. Filter berdasarkan kategori
     @Transactional(readOnly = true)
     public List<Dokumen> filterKategori(String kategori) {
         String k = kategori.trim().toLowerCase();
